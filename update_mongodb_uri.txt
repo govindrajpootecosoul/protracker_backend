@@ -1,0 +1,17 @@
+MANUAL UPDATE REQUIRED:
+
+Please update your .env file with this MongoDB connection string:
+
+MONGODB_URI=mongodb+srv://md_thrivebrands:Thrivebrands.ai%40123@thrive.2jjriby.mongodb.net/project_tracker_backend?retryWrites=true&w=majority&appName=Thrive
+
+IMPORTANT: 
+- Database name: "project_tracker_backend" (spaces replaced with underscores - MongoDB requirement)
+- Collections will automatically be created when you hit APIs:
+  - users (from User model)
+  - brands (from Brand model)
+  - projects (from Project model)
+  - tasks (from Task model)
+  - activitylogs (from ActivityLog model)
+
+Mongoose automatically creates collections when the first document is inserted, so no manual collection creation is needed!
+

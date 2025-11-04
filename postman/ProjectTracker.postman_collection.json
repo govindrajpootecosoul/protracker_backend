@@ -1,0 +1,429 @@
+{
+  "info": {
+    "_postman_id": "a6f9c6c4-9b1d-4e0a-a2c0-ptp-collection",
+    "name": "Project Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for Project Tracker Portal backend. Set the variables base_url and bearer_token before using."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "bearer_token", "value": "" },
+    { "key": "brandId", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "taskId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPassw0rd!\"\n}" }
+          }
+        },
+        {
+          "name": "Signup (Alias)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/signup", "host": ["{{base_url}}"], "path": ["api","auth","signup"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPassw0rd!\"\n}" }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPassw0rd!\"\n}" }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/refresh-token", "host": ["{{base_url}}"], "path": ["api","auth","refresh-token"] },
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"<refresh_token>\"\n}" }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/forgot-password", "host": ["{{base_url}}"], "path": ["api","auth","forgot-password"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\"\n}" }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/reset-password", "host": ["{{base_url}}"], "path": ["api","auth","reset-password"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"token\": \"<reset_token>\",\n  \"password\": \"NewStrongPass1!\"\n}" }
+          }
+        },
+        {
+          "name": "Invite User (Admin/User)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearer_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/auth/invite", "host": ["{{base_url}}"], "path": ["api","auth","invite"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"external@example.com\",\n  \"role\": \"external\"\n}" }
+          }
+        },
+        {
+          "name": "Accept Invitation",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/accept-invitation", "host": ["{{base_url}}"], "path": ["api","auth","accept-invitation"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"external@example.com\",\n  \"token\": \"<invite_token>\",\n  \"name\": \"Ext User\",\n  \"password\": \"StrongPassw0rd!\"\n}" }
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/api/auth/verify-email", "host": ["{{base_url}}"], "path": ["api","auth","verify-email"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"token\": \"<email_verify_token>\"\n}" }
+          }
+        },
+        {
+          "name": "Me (Profile)",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api","auth","me"] }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{bearer_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/auth/profile", "host": ["{{base_url}}"], "path": ["api","auth","profile"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Name\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "List Brands",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/brands", "host": ["{{base_url}}"], "path": ["api","brands"] } }
+        },
+        {
+          "name": "Get Brand By ID",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/brands/{{brandId}}", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}"] } }
+        },
+        {
+          "name": "Create Brand",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/brands", "host": ["{{base_url}}"], "path": ["api","brands"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Acme Inc\",\n  \"description\": \"Brand description\"\n}" }
+          }
+        },
+        {
+          "name": "Update Brand",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/brands/{{brandId}}", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Brand Name\",\n  \"description\": \"Updated description\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Brand",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/brands/{{brandId}}", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}"] }
+          }
+        },
+        {
+          "name": "Get Brand Projects",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/brands/{{brandId}}/projects", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}","projects"] } }
+        },
+        {
+          "name": "Get Brand Members",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/brands/{{brandId}}/members", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}","members"] } }
+        },
+        {
+          "name": "Add Brand Member",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/brands/{{brandId}}/members", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}","members"] },
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{userId}}\"\n}" }
+          }
+        },
+        {
+          "name": "Remove Brand Member",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/brands/{{brandId}}/members/{{userId}}", "host": ["{{base_url}}"], "path": ["api","brands","{{brandId}}","members","{{userId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Projects by Brand",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/projects/brand/{{brandId}}", "host": ["{{base_url}}"], "path": ["api","projects","brand","{{brandId}}"] } }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/projects/{{projectId}}", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}"] } }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/projects", "host": ["{{base_url}}"], "path": ["api","projects"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Website Revamp\",\n  \"brandId\": \"{{brandId}}\",\n  \"description\": \"Project description\"\n}" }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/projects/{{projectId}}", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Project Name\",\n  \"description\": \"Updated description\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/projects/{{projectId}}", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}"] }
+          }
+        },
+        {
+          "name": "Get Project Tasks",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/projects/{{projectId}}/tasks", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}","tasks"] } }
+        },
+        {
+          "name": "Project Stats",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/projects/{{projectId}}/stats", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}","stats"] } }
+        },
+        {
+          "name": "Update Project Progress",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/projects/{{projectId}}/progress", "host": ["{{base_url}}"], "path": ["api","projects","{{projectId}}","progress"] },
+            "body": { "mode": "raw", "raw": "{\n  \"progress\": 50\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks", "host": ["{{base_url}}"], "path": ["api","tasks"] },
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Design Homepage\",\n  \"projectId\": \"{{projectId}}\",\n  \"assignedTo\": \"{{userId}}\",\n  \"priority\": \"high\",\n  \"dueDate\": \"2025-12-31\"\n}" }
+          }
+        },
+        {
+          "name": "Get Task By ID",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}"] } }
+        },
+        {
+          "name": "Tasks by Project",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/tasks/project/{{projectId}}", "host": ["{{base_url}}"], "path": ["api","tasks","project","{{projectId}}"] } }
+        },
+        {
+          "name": "Get My Tasks",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/tasks/my-tasks", "host": ["{{base_url}}"], "path": ["api","tasks","my-tasks"] } }
+        },
+        {
+          "name": "Tasks by Status",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/tasks/status/pending", "host": ["{{base_url}}"], "path": ["api","tasks","status","pending"] } }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Task Title\",\n  \"description\": \"Updated description\",\n  \"priority\": \"medium\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}"] }
+          }
+        },
+        {
+          "name": "Update Task Status",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}/status", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}","status"] },
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"in-progress\"\n}" }
+          }
+        },
+        {
+          "name": "Assign Task",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}/assign", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}","assign"] },
+            "body": { "mode": "raw", "raw": "{\n  \"assignedTo\": \"{{userId}}\"\n}" }
+          }
+        },
+        {
+          "name": "Add Task Comment",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/{{taskId}}/comments", "host": ["{{base_url}}"], "path": ["api","tasks","{{taskId}}","comments"] },
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"Please update the wireframes.\"\n}" }
+          }
+        },
+        {
+          "name": "Bulk Update Tasks",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/tasks/bulk-update", "host": ["{{base_url}}"], "path": ["api","tasks","bulk-update"] },
+            "body": { "mode": "raw", "raw": "{\n  \"taskIds\": [\"{{taskId}}\"],\n  \"updates\": {\n    \"status\": \"completed\",\n    \"priority\": \"low\"\n  }\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Stats",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/dashboard/stats", "host": ["{{base_url}}"], "path": ["api","dashboard","stats"] } }
+        },
+        {
+          "name": "Task Trends",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/dashboard/task-trends", "host": ["{{base_url}}"], "path": ["api","dashboard","task-trends"] } }
+        },
+        {
+          "name": "Progress Trends",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/dashboard/progress-trends", "host": ["{{base_url}}"], "path": ["api","dashboard","progress-trends"] } }
+        },
+        {
+          "name": "Team Performance (Admin)",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/dashboard/team-performance", "host": ["{{base_url}}"], "path": ["api","dashboard","team-performance"] } }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search All",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/search?q=dashboard", "host": ["{{base_url}}"], "path": ["api","search"], "query": [ {"key": "q", "value": "dashboard"} ] } }
+        },
+        {
+          "name": "Search Brands",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/search/brands?q=acme", "host": ["{{base_url}}"], "path": ["api","search","brands"], "query": [ {"key": "q", "value": "acme"} ] } }
+        },
+        {
+          "name": "Search Projects",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/search/projects?q=website", "host": ["{{base_url}}"], "path": ["api","search","projects"], "query": [ {"key": "q", "value": "website"} ] } }
+        },
+        {
+          "name": "Search Tasks",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/search/tasks?q=design", "host": ["{{base_url}}"], "path": ["api","search","tasks"], "query": [ {"key": "q", "value": "design"} ] } }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Export Projects CSV",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/export/projects/csv", "host": ["{{base_url}}"], "path": ["api","export","projects","csv"] } }
+        },
+        {
+          "name": "Export Projects JSON",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/export/projects/json", "host": ["{{base_url}}"], "path": ["api","export","projects","json"] } }
+        },
+        {
+          "name": "Export Tasks CSV",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/export/tasks/csv?projectId={{projectId}}", "host": ["{{base_url}}"], "path": ["api","export","tasks","csv"], "query": [ {"key": "projectId", "value": "{{projectId}}"} ] } }
+        },
+        {
+          "name": "Export Tasks JSON",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/export/tasks/json?projectId={{projectId}}", "host": ["{{base_url}}"], "path": ["api","export","tasks","json"], "query": [ {"key": "projectId", "value": "{{projectId}}"} ] } }
+        },
+        {
+          "name": "Export Brands CSV (Admin/User)",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ], "url": { "raw": "{{base_url}}/api/export/brands/csv", "host": ["{{base_url}}"], "path": ["api","export","brands","csv"] } }
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "Upload Single File",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/upload/single", "host": ["{{base_url}}"], "path": ["api","upload","single"] },
+            "body": { "mode": "formdata", "formdata": [ { "key": "file", "type": "file", "src": "" } ] }
+          }
+        },
+        {
+          "name": "Upload Multiple Files",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{bearer_token}}" } ],
+            "url": { "raw": "{{base_url}}/api/upload/multiple", "host": ["{{base_url}}"], "path": ["api","upload","multiple"] },
+            "body": { "mode": "formdata", "formdata": [ { "key": "files", "type": "file", "src": "" } ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] } }
+        }
+      ]
+    }
+  ]
+}
