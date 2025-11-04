@@ -6,7 +6,7 @@
     "description": "Postman collection for Project Tracker Portal backend. Set the variables base_url and bearer_token before using."
   },
   "variable": [
-    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "base_url", "value": "http://localhost:6510" },
     { "key": "bearer_token", "value": "" },
     { "key": "brandId", "value": "" },
     { "key": "projectId", "value": "" },

@@ -90,7 +90,7 @@ app.use((err, req, res, next) => {
   res.status(status).json({ success: false, message });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 6510;
 const HOST = process.env.HOST || '0.0.0.0';
 
 function getLocalIp() {
